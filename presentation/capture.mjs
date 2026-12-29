@@ -115,8 +115,12 @@ async function main() {
     await client.send("Page.navigate", { url: URL });
     await sleep(1800);
 
-    // Wait for fonts and images to settle
+    // Wait for preloader curtain to finish and fonts/images to settle
+    await sleep(1600);
     await client.eval(`(async () => {
+      document.getElementById('preloader')?.remove();
+      document.body.classList.remove('is-preloading');
+      document.getElementById('hero')?.classList.add('is-loaded');
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
       const imgs = Array.from(document.querySelectorAll('img'));
       imgs.forEach(img => { img.loading = 'eager'; });
@@ -125,22 +129,36 @@ async function main() {
         img.addEventListener('error', res, { once: true });
         setTimeout(res, 4000);
       })));
-      document.querySelectorAll('.reveal-up, .reveal-media').forEach(el => el.classList.add('is-visible'));
+      document.querySelectorAll('.reveal-up, .reveal-curtain').forEach(el => el.classList.add('is-visible'));
     })()`);
-    await sleep(900);
+    await sleep(600);
 
     // 1. Desktop Hero
     await client.screenshot("raw-hero.png");
 
-    // 2. Craftsmanship section
-    await client.eval(`document.getElementById('craft').scrollIntoView({ behavior: 'instant', block: 'start' });`);
+    // 2. Curation & Manifesto section
+    await client.eval(`document.getElementById('curation').scrollIntoView({ behavior: 'instant', block: 'start' });`);
     await sleep(700);
+    await client.eval(`document.querySelectorAll('.manifesto-word').forEach(el => el.style.color = 'rgb(245, 242, 235)');`);
+    await sleep(300);
     await client.screenshot("raw-craft.png");
 
-    // 3. Collections Gallery
+    // 3. Collections Gallery (Mode 1)
     await client.eval(`document.getElementById('collections').scrollIntoView({ behavior: 'instant', block: 'start' });`);
-    await sleep(900);
+    await sleep(700);
+    await client.eval(`document.querySelectorAll('.reveal-curtain').forEach(el => el.classList.add('is-visible'));`);
+    await sleep(500);
     await client.screenshot("raw-collections.png");
+
+    // 3b. Collections Runway Index (Mode 2)
+    await client.eval(`document.querySelector('[data-view="index"]')?.click();`);
+    await sleep(500);
+    await client.screenshot("raw-index.png");
+
+    // Switch back to gallery for drawer capture
+    await client.eval(`document.querySelector('[data-view="gallery"]')?.click();`);
+    await sleep(400);
+    await client.eval(`document.querySelectorAll('.reveal-curtain').forEach(el => el.classList.add('is-visible'));`);
 
     // 4. Piece Detail Slide-Over Drawer Open (REF. 014)
     await client.eval(`document.querySelector('.piece-card')?.click();`);
