@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>گالری طلای ستایش | SETAYESH MAISON — ویترین آثار دست‌ساز ۱۸ عیار</title>
+  <meta
+    name="description"
+    content="ویترین دیجیتال و سالن بازدید خصوصی گالری طلای ستایش. آثاری دست‌ساز و تک‌نسخه از طلای ۱۸ عیار، طراحی‌شده برای آنان که اصالت را بی‌هیاهو می‌جویند."
+  />
+
+  <!-- Fonts: Vazirmatn (Persian) + Cormorant Garamond (Editorial Latin Stamps) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Vazirmatn:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ========================================================================
+       1. Symmetrical Split Floating Maison Header (2 Right • Center • 2 Left)
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <!-- Right Column (Start in RTL): 2 Navigation Links -->
+      <nav class="header-nav header-nav--start" aria-label="منوی اصلی بخش اول">
+        <a href="#collections" class="header-nav__link">کالکشن‌ها</a>
+        <a href="#craft" class="header-nav__link">هنر ساخت</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle (Visible on Mobile Only, Right Side in RTL) -->
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobileMenuToggle"
+        aria-label="باز کردن منو"
+        aria-expanded="false"
+        aria-controls="mobileNavOverlay"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="4" y1="8" x2="20" y2="8" />
+          <line x1="4" y1="16" x2="20" y2="16" />
+        </svg>
+      </button>
+
+      <!-- Center Column: Dead-Center Typographic Brand Wordmark -->
+      <a href="#top" class="brand-mark" aria-label="صفحه اصلی گالری طلای ستایش">
+        <span class="brand-mark__fa" data-brand="nameFa">گالری طلای ستایش</span>
+        <span class="brand-mark__en" data-brand="nameEn">SETAYESH MAISON</span>
+      </a>
+
+      <!-- Left Column (End in RTL): 2 Navigation Links -->
+      <nav class="header-nav header-nav--end" aria-label="منوی اصلی بخش دوم">
+        <a href="#experience" class="header-nav__link">تجربه گالری</a>
+        <a href="#contact" class="header-nav__link">تماس و بازدید</a>
+      </nav>
+
+      <!-- Mobile Spacer to Keep Wordmark Perfectly Centered -->
+      <span class="mobile-header-spacer" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Navigation Drawer -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay" aria-hidden="true">
+    <div class="mobile-nav-top">
+      <div class="brand-mark">
+        <span class="brand-mark__fa" data-brand="nameFa">گالری طلای ستایش</span>
+        <span class="brand-mark__en" data-brand="nameEn">SETAYESH MAISON</span>
+      </div>
+      <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="بستن منو">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-nav-links" aria-label="منوی موبایل">
+      <a href="#collections" data-mobile-link>
+        <span>کالکشن‌ها</span>
+        <span class="latin-index">01</span>
+      </a>
+      <a href="#craft" data-mobile-link>
+        <span>هنر ساخت</span>
+        <span class="latin-index">02</span>
+      </a>
+      <a href="#experience" data-mobile-link>
+        <span>تجربه گالری</span>
+        <span class="latin-index">03</span>
+      </a>
+      <a href="#contact" data-mobile-link>
+        <span>تماس و بازدید</span>
+        <span class="latin-index">04</span>
+      </a>
+    </nav>
+
+    <div class="mobile-nav-footer">
+      <div class="social-icon-row" aria-label="شبکه‌های اجتماعی گالری طلای ستایش">
+        <a
+          href="https://instagram.com/setayesh.maison"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-btn"
+          data-brand-href="instagram"
+          aria-label="اینستاگرام"
+          title="اینستاگرام"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" ry="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="0.65" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+        <a
+          href="https://rubika.ir/setayesh_maison"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-btn"
+          data-brand-href="rubika"
+          aria-label="روبیکا"
+          title="روبیکا"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.8 20.5 7.7v8.6L12 21.2 3.5 16.3V7.7L12 2.8Z" stroke-linejoin="round" />
+            <path d="M7.6 10.1 12 7.5l4.4 2.6v3.8L12 16.5l-4.4-2.6v-3.8Z" stroke-linejoin="round" />
+            <path d="m12 7.5 4.4 6.4M7.6 13.9 12 7.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+      <span data-brand="address">تهران، خیابان فرشته، پلاک ۲۸، طبقه دوم</span>
+      <span data-brand="hours">همه‌روزه از ۱۱ تا ۲۱ با هماهنگی قبلی</span>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ======================================================================
+         2. Full-Bleed Editorial Hero (100svh)
+         ====================================================================== -->
+    <section class="hero" id="hero" aria-label="معرفی گالری طلای ستایش">
+      <div class="hero__media">
+        <img
+          src="assets/hero-gold.jpg"
+          alt="دستبند و انگشتر طلای ۱۸ عیار دست‌ساز روی سنگ آبسیدین"
+          class="hero__img"
+          id="heroImg"
+        />
+      </div>
+      <div class="hero__vignette" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <div class="hero__editorial">
+          <p class="eyebrow reveal-up">کالکشن منتخب • طلای ۱۸ عیار</p>
+          <h1 class="hero__title reveal-up delay-1">جاودانگی در سکوتِ طلا</h1>
+          <p class="hero__subtitle reveal-up delay-2">
+            آثاری دست‌ساز و تک‌نسخه، طراحی‌شده برای آنان که اصالت را بی‌هیاهو می‌جویند.
+          </p>
+          <div class="hero__actions reveal-up delay-3">
+            <a href="#collections" class="btn btn-gold-solid">
+              <span>مشاهده آثار</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <polyline points="17 14 12 19 7 14" />
+              </svg>
+            </a>
+            <a href="#contact" class="link-editorial">ارتباط با مشاور گالری</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimal Animated Scroll Indicator -->
+      <div class="scroll-indicator" aria-hidden="true">
+        <div class="scroll-indicator__track">
+          <span class="scroll-indicator__line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. Maison Philosophy & Craftsmanship Split
+         ====================================================================== -->
+    <section class="philosophy" id="craft">
+      <div class="philosophy__watermark" aria-hidden="true">750</div>
+
+      <div class="container">
+        <div class="philosophy__grid">
+          <div class="philosophy__copy">
+            <p class="eyebrow reveal-up">هنر ساخت و اصالت</p>
+            <h2 class="section-heading reveal-up delay-1">
+              آفرینشِ فرم از دلِ<br />سادگی و توازن
+            </h2>
+            <p class="philosophy__text reveal-up delay-2">
+              در ستایش، هر اثر پیش از آن‌که زیور باشد، مجسمه‌ای مینیاتوری است که بر پایه
+              تناسب، سکون و لمسِ دقیقِ فلز شکل می‌گیرد. ما با پرهیز از شلوغی‌های مرسوم،
+              بافتِ ساتنِ برس‌خورده‌ی طلای ۱۸ عیار را در خالص‌ترین بیان خود به نمایش می‌گذاریم.
+            </p>
+
+            <div class="philosophy__pillars reveal-up delay-3">
+              <div class="pillar-row">
+                <span class="pillar-row__num">01</span>
+                <div>
+                  <h3 class="pillar-row__title">عیار ۷۵۰ خالص</h3>
+                  <p class="pillar-row__desc">
+                    تمام آثار با شمش و آلیاژ کنترل‌شده‌ی طلای ۱۸ عیار استاندارد و با
+                    کدگذاری اختصاصی مزون ساخته می‌شوند.
+                  </p>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <span class="pillar-row__num">02</span>
+                <div>
+                  <h3 class="pillar-row__title">طراحی اختصاصی و محدود</h3>
+                  <p class="pillar-row__desc">
+                    هر مدل در تیراژ بسیار محدود یا به‌صورت تک‌نسخه، زیر نظر استادکاران
+                    زرگر به شکل دستی پرداخت می‌شود.
+                  </p>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <span class="pillar-row__num">03</span>
+                <div>
+                  <h3 class="pillar-row__title">شناسنامه اصالت و تضمین مادام‌العمر</h3>
+                  <p class="pillar-row__desc">
+                    همراه با کارت اصالت عیار، فاکتور رسمی گالری و خدمات تخصصی بازپرداخت و
+                    نگهداری مادام‌العمر در سالن.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="philosophy__visual reveal-up delay-2">
+            <div class="philosophy__frame reveal-media">
+              <img
+                src="assets/craft-750.jpg"
+                alt="جزئیات ظریف ساخت دستی طلای ۱۸ عیار در کارگاه مزون"
+                class="philosophy__img media-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="philosophy__caption">
+              <span>آتلیه طراحی و پرداخت دستی</span>
+              <span class="latin-stamp">18K — 750 HALLMARK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. Curated Lookbook & Collections Showcase
+         ====================================================================== -->
+    <section class="collections" id="collections">
+      <div class="container">
+        <div class="collections__header">
+          <div>
+            <p class="eyebrow reveal-up">ویترین آثار برگزیده</p>
+            <h2 class="section-heading reveal-up delay-1">کالکشن‌های گالری</h2>
+          </div>
+          <p class="collections__meta reveal-up delay-2">
+            به‌دلیل محدودیت ساخت و نوسان لحظه‌ای وزن سنگ‌ها و فلز، جزئیات و امکان
+            بازدید هر اثر به‌صورت اختصاصی از طریق مشاور گالری اعلام می‌شود.
+          </p>
+        </div>
+
+        <!-- Minimalist Horizontal Filter Tabs with Sliding 1px Gold Underline -->
+        <div class="filter-bar" role="tablist" aria-label="فیلتر دسته‌بندی آثار" id="filterBar">
+          <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-category="all">
+            همه آثار
+          </button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="ring">
+            انگشتر
+          </button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="necklace">
+            گردنبند
+          </button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="bracelet">
+            دستبند
+          </button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="earrings">
+            گوشواره
+          </button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="set">
+            سرویس‌های خاص
+          </button>
+          <span class="filter-indicator" id="filterIndicator" aria-hidden="true"></span>
+        </div>
+
+        <!-- Asymmetric Editorial Grid (Populated via app.js) -->
+        <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. The Bespoke & Private Viewing Experience (3-Stage Atelier Strip)
+         ====================================================================== -->
+    <section class="experience" id="experience">
+      <div class="container">
+        <div class="experience__header">
+          <p class="eyebrow reveal-up">تجربه سالن خصوصی</p>
+          <h2 class="section-heading reveal-up delay-1">
+            مسیر آرام و اختصاصی<br />از انتخاب تا مالکیت اثر
+          </h2>
+        </div>
+
+        <div class="atelier-grid reveal-up delay-2">
+          <article class="atelier-stage">
+            <div class="atelier-stage__num">
+              <span>۰۱</span>
+              <span class="atelier-stage__latin">INQUIRY</span>
+            </div>
+            <h3 class="atelier-stage__title">انتخاب و استعلام اختصاصی</h3>
+            <p class="atelier-stage__desc">
+              آثار مورد نظر خود را در گالری دیجیتال بررسی کرده و برای دریافت جزئیات دقیق
+              وزن، موجودی و زمان تحویل، مستقیم با مشاور اختصاصی گالری گفت‌وگو کنید.
+            </p>
+          </article>
+
+          <article class="atelier-stage">
+            <div class="atelier-stage__num">
+              <span>۰۲</span>
+              <span class="atelier-stage__latin">PRIVATE VIEWING</span>
+            </div>
+            <h3 class="atelier-stage__title">بازدید خصوصی در سالن</h3>
+            <p class="atelier-stage__desc">
+              در فضایی آرام و با وقتِ از پیش هماهنگ‌شده، امکان لمس نزدیک، بررسی ظرافت
+              پرداخت و امتحان آثار برگزیده در نور استاندارد سالن فراهم است.
+            </p>
+          </article>
+
+          <article class="atelier-stage">
+            <div class="atelier-stage__num">
+              <span>۰۳</span>
+              <span class="atelier-stage__latin">PROVENANCE</span>
+            </div>
+            <h3 class="atelier-stage__title">تحویل با شناسنامه اصالت</h3>
+            <p class="atelier-stage__desc">
+              هر اثر در بسته‌بندی اختصاصی مزون، همراه با فاکتور رسمی، کارت اصالت عیار
+              ۷۵۰ و تضمین خدمات نگهداری مادام‌العمر تقدیم می‌شود.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. Private Salon & Direct Contact Concierge (2-Column Editorial Showcase)
+         ====================================================================== -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact__header">
+          <p class="eyebrow reveal-up">سالن و مشاوره مستقیم</p>
+          <h2 class="section-heading reveal-up delay-1">حضور و گفت‌وگوی اختصاصی</h2>
+          <p class="section-lead reveal-up delay-2" style="margin-top: 1.25rem;">
+            برای استعلام جزئیات آثار یا حضور در سالن گالری طلای ستایش، می‌توانید مستقیماً
+            از طریق کانال‌های ارتباطی زیر با مشاور ما در تماس باشید.
+          </p>
+        </div>
+
+        <div class="contact__grid">
+          <!-- Right Column: Address, Visiting Hours, Direct Phone, WhatsApp CTA -->
+          <div class="contact__info reveal-up delay-2">
+            <div class="contact__channels">
+              <div class="channel-row">
+                <span class="channel-row__label">نشانی گالری</span>
+                <span class="channel-row__value" data-brand="address">
+                  تهران، خیابان فرشته، پلاک ۲۸، طبقه دوم
+                </span>
+              </div>
+              <div class="channel-row">
+                <span class="channel-row__label">ساعات بازدید</span>
+                <span class="channel-row__value" data-brand="hours">
+                  همه‌روزه از ۱۱ تا ۲۱ با هماهنگی قبلی
+                </span>
+              </div>
+              <div class="channel-row">
+                <span class="channel-row__label">تلفن مستقیم</span>
+                <a href="tel:+982122000000" class="channel-row__value channel-row__value--ltr" data-brand-href="tel" data-brand="phoneDisplay">
+                  ۰۲۱ — ۲۲۰۰ ۰۰۰۰
+                </a>
+              </div>
+            </div>
+
+            <div class="contact__direct-cta">
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-gold-solid"
+                id="directWhatsappLink"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+                <span>گفت‌وگوی مستقیم در واتساپ</span>
+              </a>
+              <a href="tel:+982122000000" class="btn btn-ghost-gold" data-brand-href="tel">
+                تماس مستقیم با گالری
+              </a>
+            </div>
+          </div>
+
+          <!-- Left Column: Monochrome Location Card + Social Channels Bar (Instagram & Rubika) -->
+          <div class="contact__showcase reveal-up delay-3">
+            <!-- Monochrome Architectural Location Preview Card -->
+            <div class="location-card">
+              <div class="location-card__grid-bg" aria-hidden="true"></div>
+              <div class="location-card__accent-lines" aria-hidden="true"></div>
+              <div class="location-card__pin" aria-hidden="true"></div>
+
+              <div class="location-card__top">
+                <p class="location-card__city">سالن مرکزی • تهران، فرشته</p>
+                <p class="location-card__coords">35.7889° N — 51.4254° E</p>
+              </div>
+              <div class="location-card__bottom">
+                <a
+                  href="https://maps.google.com/?q=35.7889,51.4254"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-editorial"
+                  data-brand-href="map"
+                >
+                  <span>مسیریابی در نقشه</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12" />
+                    <polyline points="11 6 5 12 11 18" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Dedicated Monochrome Social Channels Bar -->
+            <div class="social-bar" aria-label="صفحات رسمی گالری طلای ستایش">
+              <p class="social-bar__label">شبکه‌های رسمی مزون</p>
+              <div class="social-tiles">
+                <a
+                  href="https://instagram.com/setayesh.maison"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-tile"
+                  data-brand-href="instagram"
+                  aria-label="صفحه اینستاگرام گالری طلای ستایش"
+                  title="اینستاگرام"
+                >
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" ry="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="0.65" fill="currentColor" stroke="none" />
+                  </svg>
+                  <div class="social-tile__text">
+                    <span class="social-tile__name">اینستاگرام</span>
+                    <span class="social-tile__handle" data-brand="instagramHandle">@setayesh.maison</span>
+                  </div>
+                </a>
+
+                <a
+                  href="https://rubika.ir/setayesh_maison"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-tile"
+                  data-brand-href="rubika"
+                  aria-label="کانال روبیکا گالری طلای ستایش"
+                  title="روبیکا"
+                >
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2.8 20.5 7.7v8.6L12 21.2 3.5 16.3V7.7L12 2.8Z" stroke-linejoin="round" />
+                    <path d="M7.6 10.1 12 7.5l4.4 2.6v3.8L12 16.5l-4.4-2.6v-3.8Z" stroke-linejoin="round" />
+                    <path d="m12 7.5 4.4 6.4M7.6 13.9 12 7.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <div class="social-tile__text">
+                    <span class="social-tile__name">روبیکا</span>
+                    <span class="social-tile__handle" data-brand="rubikaHandle">@setayesh_maison</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       Luxury Minimal Footer + Rashatek Credit Line
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#top" class="brand-mark">
+          <span class="brand-mark__fa" data-brand="nameFa">گالری طلای ستایش</span>
+          <span class="brand-mark__en" data-brand="nameEn">SETAYESH MAISON</span>
+        </a>
+
+        <nav class="footer-links" aria-label="پیوندهای پاورقی">
+          <a href="#collections">کالکشن‌ها</a>
+          <a href="#craft">هنر ساخت</a>
+          <a href="#experience">تجربه گالری</a>
+          <a href="#contact">تماس و بازدید</a>
+        </nav>
+
+        <div class="social-icon-row" aria-label="شبکه‌های اجتماعی در پاورقی">
+          <a
+            href="https://instagram.com/setayesh.maison"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn"
+            data-brand-href="instagram"
+            aria-label="اینستاگرام"
+            title="اینستاگرام"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" ry="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.65" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a
+            href="https://rubika.ir/setayesh_maison"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn"
+            data-brand-href="rubika"
+            aria-label="روبیکا"
+            title="روبیکا"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.8 20.5 7.7v8.6L12 21.2 3.5 16.3V7.7L12 2.8Z" stroke-linejoin="round" />
+              <path d="M7.6 10.1 12 7.5l4.4 2.6v3.8L12 16.5l-4.4-2.6v-3.8Z" stroke-linejoin="round" />
+              <path d="m12 7.5 4.4 6.4M7.6 13.9 12 7.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          © ۱۴۰۵ گالری طلای ستایش — تمامی حقوق محفوظ است.
+        </p>
+        <p class="footer-credit">
+          طراحی و توسعه توسط
+          <a href="#" class="footer-credit__brand">راشاتک</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       Mobile Sticky Bottom Concierge Bar
+       ======================================================================== -->
+  <div class="mobile-concierge-bar" aria-label="دسترسی سریع به مشاور گالری">
+    <div class="mobile-concierge-bar__grid">
+      <a href="#" target="_blank" rel="noopener noreferrer" class="concierge-bar-btn concierge-bar-btn--accent" id="mobileWhatsappBtn">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+        </svg>
+        <span>واتساپ</span>
+      </a>
+      <a href="tel:+982122000000" class="concierge-bar-btn" data-brand-href="tel">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>تماس مستقیم</span>
+      </a>
+      <a href="https://maps.google.com/?q=35.7889,51.4254" target="_blank" rel="noopener noreferrer" class="concierge-bar-btn" data-brand-href="map">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        <span>مسیریابی</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       5. Private Viewing Slide-Over Drawer (Piece Detail View)
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+  <aside
+    class="piece-drawer"
+    id="pieceDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="drawerTitle"
+  >
+    <div class="drawer__header">
+      <span class="drawer__ref-label" id="drawerRefLabel">REF. 014</span>
+      <button type="button" class="drawer__close" id="drawerClose" aria-label="بستن جزئیات اثر">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer__media" id="drawerMedia" role="button" tabindex="0" aria-label="بزرگ‌نمایی تصویر اثر">
+      <img src="" alt="" class="drawer__img" id="drawerImg" />
+      <span class="drawer__zoom-hint" id="drawerZoomHint">
+        <svg class="icon" style="width: 14px; height: 14px;" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          <line x1="11" y1="8" x2="11" y2="14" />
+          <line x1="8" y1="11" x2="14" y2="11" />
+        </svg>
+        <span>بزرگ‌نمایی</span>
+      </span>
+    </div>
+
+    <div class="drawer__body">
+      <div>
+        <p class="drawer__category" id="drawerCategory"></p>
+        <h2 class="drawer__title" id="drawerTitle"></h2>
+      </div>
+
+      <p class="drawer__note" id="drawerNote"></p>
+
+      <div class="drawer__specs">
+        <div class="spec-cell">
+          <span class="spec-cell__label">عیار استاندارد</span>
+          <span class="spec-cell__value latin-stamp" id="drawerKarat">18K / 750</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-cell__label">وزن تقریبی</span>
+          <span class="spec-cell__value" id="drawerWeight"></span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-cell__label">پرداخت و بافت</span>
+          <span class="spec-cell__value" id="drawerFinish"></span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-cell__label">سنگ و جزئیات</span>
+          <span class="spec-cell__value" id="drawerStone"></span>
+        </div>
+      </div>
+
+      <div class="drawer__actions">
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-gold-solid"
+          id="drawerWhatsappBtn"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+          <span>استعلام و مشاوره در واتساپ</span>
+        </a>
+
+        <a href="tel:+982122000000" class="btn btn-ghost-gold" data-brand-href="tel">
+          تماس مستقیم با گالری
+        </a>
+
+        <div class="drawer__social-row">
+          <span class="drawer__social-label">ارتباط از طریق شبکه‌های اجتماعی</span>
+          <div class="social-icon-row">
+            <a
+              href="https://instagram.com/setayesh.maison"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              data-brand-href="instagram"
+              aria-label="اینستاگرام"
+              title="اینستاگرام"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" ry="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.65" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a
+              href="https://rubika.ir/setayesh_maison"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+              data-brand-href="rubika"
+              aria-label="روبیکا"
+              title="روبیکا"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.8 20.5 7.7v8.6L12 21.2 3.5 16.3V7.7L12 2.8Z" stroke-linejoin="round" />
+                <path d="M7.6 10.1 12 7.5l4.4 2.6v3.8L12 16.5l-4.4-2.6v-3.8Z" stroke-linejoin="round" />
+                <path d="m12 7.5 4.4 6.4M7.6 13.9 12 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <p class="drawer__assurance">
+          همراه با فاکتور رسمی، شناسنامه اصالت عیار ۷۵۰ و امکان بازدید خصوصی در سالن.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Temporary browser profiles created during headless capture
+presentation/.edge-profile/
+presentation/.edge-shots/
+
+# Node / dependencies (project itself is zero-dependency)
+node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
