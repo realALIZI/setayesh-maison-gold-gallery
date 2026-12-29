@@ -1,9 +1,10 @@
 /* ==========================================================================
-   SETAYESH MAISON — Awwwards SOTD Interactive Showcase Engine (v2)
-   Curated 18K Gold Gallery — Zero Manufacturing/Booking References
+   SETAYESH MAISON — Edge-Ready Interactive Showcase Engine (v2.1)
+   100% Content-Decoupled: Hydrates from public/data/site-content.json
+   with instant fallback for 0ms First Paint & zero blank flicker.
    ========================================================================== */
 
-const BRAND_CONFIG = {
+let BRAND_CONFIG = {
   nameFa: "گالری طلای ستایش",
   nameEn: "SETAYESH MAISON",
   address: "تهران، خیابان فرشته، پلاک ۲۸، طبقه دوم",
@@ -23,7 +24,7 @@ function toPersianDigits(num) {
   return String(num).replace(/\d/g, (d) => PERSIAN_DIGITS[Number(d)]);
 }
 
-const PIECES = [
+let PIECES = [
   {
     id: "ring-sepehr",
     ref: "REF. 014",
@@ -211,15 +212,14 @@ function initCustomCursor() {
   document.addEventListener("mousemove", (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
-    dot.style.left = `${mouseX}px`;
-    dot.style.top = `${mouseY}px`;
+    dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
     if (!activated) {
       activated = true;
       ringX = mouseX;
       ringY = mouseY;
       document.body.classList.add("cursor-active");
     }
-  });
+  }, { passive: true });
 
   document.addEventListener("mouseleave", () => {
     document.body.classList.remove("cursor-active");
@@ -229,8 +229,7 @@ function initCustomCursor() {
   const tick = () => {
     ringX += (mouseX - ringX) * 0.16;
     ringY += (mouseY - ringY) * 0.16;
-    ring.style.left = `${ringX}px`;
-    ring.style.top = `${ringY}px`;
+    ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0) translate(-50%, -50%)`;
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
@@ -427,6 +426,7 @@ function createGalleryCard(piece, index, total) {
         alt="${piece.title} — ${piece.categoryLabel} طلای ۱۸ عیار"
         class="piece-card__img"
         loading="lazy"
+        decoding="async"
       />
       <div class="piece-card__overlay">
         <span class="piece-card__badge">${piece.karat}</span>
@@ -516,8 +516,7 @@ function showFloatingPreview(piece, e) {
       }
       previewState.curX += (previewState.targetX - previewState.curX) * 0.14;
       previewState.curY += (previewState.targetY - previewState.curY) * 0.14;
-      box.style.left = `${previewState.curX}px`;
-      box.style.top = `${previewState.curY}px`;
+      box.style.transform = `translate3d(${previewState.curX.toFixed(1)}px, ${previewState.curY.toFixed(1)}px, 0) translate(-50%, -50%) scale(1)`;
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
@@ -805,6 +804,65 @@ function initScrollReveals() {
 }
 
 /* ==========================================================================
+   Dynamic JSON Content Loader (Zero-DB Admin Panel Ready)
+   ========================================================================== */
+
+async function loadExternalSiteContent() {
+  try {
+    const res = await fetch("public/data/site-content.json", { cache: "default" });
+    if (!res.ok) return;
+    const data = await res.json();
+
+    if (data.meta) {
+      if (data.meta.pageTitle) document.title = data.meta.pageTitle;
+      if (data.meta.brandNameFa) BRAND_CONFIG.nameFa = data.meta.brandNameFa;
+      if (data.meta.brandNameEn) BRAND_CONFIG.nameEn = data.meta.brandNameEn;
+    }
+
+    if (data.contact) {
+      BRAND_CONFIG.address = data.contact.address || BRAND_CONFIG.address;
+      BRAND_CONFIG.hours = data.contact.workingHours || BRAND_CONFIG.hours;
+      BRAND_CONFIG.phoneDisplay = data.contact.phone || BRAND_CONFIG.phoneDisplay;
+      BRAND_CONFIG.phoneHref = data.contact.phoneHref || BRAND_CONFIG.phoneHref;
+      BRAND_CONFIG.whatsappNumber = data.contact.whatsappNumber || BRAND_CONFIG.whatsappNumber;
+      BRAND_CONFIG.mapHref = data.contact.mapUrl || BRAND_CONFIG.mapHref;
+      if (data.contact.socials?.instagram) {
+        BRAND_CONFIG.instagramHandle = data.contact.socials.instagram.handle;
+        BRAND_CONFIG.instagramHref = data.contact.socials.instagram.url;
+      }
+      if (data.contact.socials?.rubika) {
+        BRAND_CONFIG.rubikaHandle = data.contact.socials.rubika.handle;
+        BRAND_CONFIG.rubikaHref = data.contact.socials.rubika.url;
+      }
+      hydrateBrandDetails();
+    }
+
+    if (data.collections?.items && Array.isArray(data.collections.items)) {
+      const catMap = new Map(
+        (data.collections.categories || []).map((c) => [c.id, c.label])
+      );
+      PIECES = data.collections.items
+        .filter((item) => item.visible !== false)
+        .map((item) => ({
+          id: item.id,
+          ref: item.refCode,
+          category: item.categoryId,
+          categoryLabel: catMap.get(item.categoryId) || item.categoryId,
+          title: item.name,
+          karat: item.karat,
+          weight: item.weight,
+          stone: item.stone || "طلای ۱۸ عیار منتخب",
+          note: item.description,
+          image: item.imageUrl,
+        }));
+      renderCollections();
+    }
+  } catch {
+    // Graceful silent fallback to bundled data — 0ms flicker preserved
+  }
+}
+
+/* ==========================================================================
    Bootstrap
    ========================================================================== */
 
@@ -818,4 +876,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initDrawer();
   initScrollReveals();
   initCustomCursor();
+  loadExternalSiteContent();
 });

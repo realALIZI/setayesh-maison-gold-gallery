@@ -1,0 +1,221 @@
+{
+  "meta": {
+    "pageTitle": "گالری طلای ستایش | SETAYESH MAISON — ویترین آثار منتخب ۱۸ عیار",
+    "metaDescription": "ویترین دیجیتال و سالن خصوصی گالری طلای ستایش. گزیده‌ای از زیباترین آثار طلای ۱۸ عیار، انتخاب‌شده برای آنان که اصالت را بی‌هیاهو می‌جویند.",
+    "brandNameFa": "گالری طلای ستایش",
+    "brandNameEn": "SETAYESH MAISON"
+  },
+  "navigation": [
+    { "id": "collections", "label": "کالکشن‌ها", "href": "#collections", "side": "right" },
+    { "id": "curation", "label": "اصالت و گزینش", "href": "#curation", "side": "right" },
+    { "id": "experience", "label": "تجربه گالری", "href": "#experience", "side": "left" },
+    { "id": "contact", "label": "تماس و بازدید", "href": "#contact", "side": "left" }
+  ],
+  "hero": {
+    "eyebrow": "کالکشن منتخب • طلای ۱۸ عیار",
+    "headline": "جاودانگی در سکوتِ طلا",
+    "subheadline": "گزیده‌ای از زیباترین آثار طلای ۱۸ عیار، انتخاب‌شده برای آنان که اصالت را بی‌هیاهو می‌جویند.",
+    "primaryCta": "مشاهده آثار",
+    "secondaryCta": "ارتباط با مشاور گالری",
+    "imageUrl": "assets/hero-gold.jpg",
+    "imageAlt": "دستبند و انگشتر طلای ۱۸ عیار منتخب روی سنگ آبسیدین"
+  },
+  "curation": {
+    "eyebrow": "استاندارد گزینش ستایش",
+    "manifesto": "«در ستایش، هر قطعه پیش از ورود به ویترین، از فیلترِ سخت‌گیرانه‌ی زیبایی، تناسب و اصالت عبور می‌کند.»",
+    "imageUrl": "assets/curation-obsidian.jpg",
+    "imageAlt": "چیدمان منتخب آثار طلای ۱۸ عیار روی سنگ آبسیدین و مخمل مشکی",
+    "captionFa": "استاندارد گزینش و نمایش اختصاصی",
+    "captionEn": "CURATED 18K — 750",
+    "pillars": [
+      {
+        "index": "۰۱",
+        "title": "گزینشِ سخت‌گیرانه و مدرن",
+        "description": "انتخاب آثاری با فرم‌های ماندگار و طراحی‌های به‌روز، به‌دور از شلوغی و مدل‌های تکراری بازار."
+      },
+      {
+        "index": "۰۲",
+        "title": "تضمین قطعی عیار ۷۵۰",
+        "description": "عرضه تمامی آثار همراه با فاکتور رسمی معتبر، شفافیت کامل در وزن و عیار و اطمینان خاطر در خرید."
+      },
+      {
+        "index": "۰۳",
+        "title": "مشاوره و انتخابِ بی‌شتاب",
+        "description": "فضایی آرام برای مقایسه، مشاوره تخصصی در انتخاب هدیه یا سرمایه‌گذاری و ارتباط مستقیم با مشاوران گالری."
+      }
+    ]
+  },
+  "collections": {
+    "eyebrow": "ویترین آثار برگزیده",
+    "title": "کالکشن‌های منتخب",
+    "categories": [
+      { "id": "all", "label": "همه آثار" },
+      { "id": "ring", "label": "انگشتر" },
+      { "id": "necklace", "label": "گردنبند" },
+      { "id": "bracelet", "label": "دستبند" },
+      { "id": "earrings", "label": "گوشواره" },
+      { "id": "set", "label": "سرویس‌های خاص" }
+    ],
+    "items": [
+      {
+        "id": "ring-sepehr",
+        "refCode": "REF. 014",
+        "name": "انگشتر سولیتیر سِپهر",
+        "categoryId": "ring",
+        "karat": "18K / 750",
+        "weight": "حدود ۶.۴ گرم",
+        "stone": "برلیان تراش برلیانت طبیعی",
+        "description": "اثری برگزیده با خطوط آرام و توازن معماری؛ سنگ مرکزی در نشیمنِ محصورِ طلای ۱۸ عیار جای گرفته تا بی‌هیاهو نور را بازتاب دهد. گزینه‌ای ماندگار در ویترین ستایش.",
+        "imageUrl": "assets/ring-sepehr.jpg",
+        "featured": true,
+        "visible": true
+      },
+      {
+        "id": "set-obsidian",
+        "refCode": "REF. 021",
+        "name": "سرویس شبِ آبسیدین",
+        "categoryId": "set",
+        "karat": "18K / 750",
+        "weight": "حدود ۳۸.۲ گرم",
+        "stone": "ترکیب طلای شامپاینی و انیکس مشکی مات",
+        "description": "گفت‌وگویی میان تاریکیِ عمیقِ سنگ مشکی مات و گرمای آرام طلای شامپاینی. سرویسی خاص برای محافل رسمی و کلکسیون‌داران سلیقهٔ کم‌هیاهو.",
+        "imageUrl": "assets/set-obsidian.jpg",
+        "featured": true,
+        "visible": true
+      },
+      {
+        "id": "necklace-azar",
+        "refCode": "REF. 009",
+        "name": "گردنبند زنجیر کلاسیک آذر",
+        "categoryId": "necklace",
+        "karat": "18K / 750",
+        "weight": "حدود ۲۴.۸ گرم",
+        "stone": "تمام طلا — قفل مخفی",
+        "description": "تناسب دقیق حلقه‌ها افتادگیِ بی‌نقصی روی گردن می‌آفریند. اصالت یک فرم کلاسیک و به‌روز در خالص‌ترین بیان طلای ۱۸ عیار.",
+        "imageUrl": "assets/necklace-azar.jpg",
+        "featured": false,
+        "visible": true
+      },
+      {
+        "id": "bracelet-hoor",
+        "refCode": "REF. 017",
+        "name": "دستبند کافِ مینیمال هور",
+        "categoryId": "bracelet",
+        "karat": "18K / 750",
+        "weight": "حدود ۱۹.۵ گرم",
+        "stone": "بدون سنگ — فرم مجسمه‌ای",
+        "description": "کافی ساختارمند با لبه‌های زاویه‌دار که بازتابِ خطی و ظریفی در تغییر زاویه نور می‌سازد. سبکیِ حساب‌شده در کنار وزنِ اصیلِ طلای ۷۵۰.",
+        "imageUrl": "assets/bracelet-hoor.jpg",
+        "featured": false,
+        "visible": true
+      },
+      {
+        "id": "earrings-mehr",
+        "refCode": "REF. 012",
+        "name": "گوشواره آویز هلالِ مِهر",
+        "categoryId": "earrings",
+        "karat": "18K / 750",
+        "weight": "حدود ۷.۱ گرم",
+        "stone": "بدون سنگ — انحنای دووجهی",
+        "description": "الهام‌گرفته از انحنای آرامِ هلال؛ فرم دووجهی آن باعث می‌شود در حرکت، بازیِ لطیفی از سایه و درخشش خلق کند.",
+        "imageUrl": "assets/earrings-mehr.jpg",
+        "featured": false,
+        "visible": true
+      },
+      {
+        "id": "ring-mehrafarin",
+        "refCode": "REF. 024",
+        "name": "انگشتر سِگنت مَهرآفرین",
+        "categoryId": "ring",
+        "karat": "18K / 750",
+        "weight": "حدود ۱۱.۳ گرم",
+        "stone": "سطح تختِ مات با پخِ ظریف",
+        "description": "بازخوانی معاصرِ انگشترهای سِگنت با تناسبات دقیق و هندسه صریح. انتخابی ماندگار برای استایل مینیمال روزمره یا رسمی.",
+        "imageUrl": "assets/ring-mehrafarin.jpg",
+        "featured": false,
+        "visible": true
+      },
+      {
+        "id": "necklace-dor",
+        "refCode": "REF. 019",
+        "name": "گردنبند مدال خورشیدِ دُرّ",
+        "categoryId": "necklace",
+        "karat": "18K / 750",
+        "weight": "حدود ۸.۹ گرم",
+        "stone": "مدال دایره‌ای با زنجیر ۴۵ سانتی",
+        "description": "بافت ظریف مدال نور را به جای درخششِ تند، به‌صورت مخملی و گسترده پخش می‌کند. ایده‌آل برای استفاده روزمرهٔ لوکس یا لایه‌بندی.",
+        "imageUrl": "assets/necklace-dor.jpg",
+        "featured": false,
+        "visible": true
+      },
+      {
+        "id": "bracelet-silk",
+        "refCode": "REF. 027",
+        "name": "النگوی بافتِ ابریشمِ طلا",
+        "categoryId": "bracelet",
+        "karat": "18K / 750",
+        "weight": "حدود ۱۵.۲ گرم",
+        "stone": "قفل فشاری پنهان با ضامن ایمنی",
+        "description": "با الهام از لطافت بافتِ ابریشم، سطح بیرونی این النگو دارای خطوط بسیار ظریف است که حسی گرم و آرام بر پوست می‌نشاند.",
+        "imageUrl": "assets/bracelet-silk.jpg",
+        "featured": false,
+        "visible": true
+      }
+    ]
+  },
+  "experience": {
+    "eyebrow": "تجربه سالن خصوصی",
+    "title": "مسیر آرام و اختصاصی از انتخاب تا مالکیت اثر",
+    "steps": [
+      {
+        "index": "۰۱",
+        "latin": "INQUIRY",
+        "title": "انتخاب و استعلام اختصاصی",
+        "description": "آثار منتخب را در ویترین دیجیتال بررسی کرده و برای دریافت جزئیات دقیق وزن، موجودی و شرایط تهیه، مستقیم با مشاور گالری گفت‌وگو کنید."
+      },
+      {
+        "index": "۰۲",
+        "latin": "PRIVATE VIEWING",
+        "title": "بازدید آرام در سالن",
+        "description": "در فضایی بی‌شتاب و با نورپردازی استاندارد سالن، امکان مقایسه نزدیک، بررسی تناسب و امتحان آثار برگزیده فراهم است."
+      },
+      {
+        "index": "۰۳",
+        "latin": "PROVENANCE",
+        "title": "تحویل با فاکتور رسمی و تضمین عیار",
+        "description": "هر اثر در بسته‌بندی اختصاصی گالری، همراه با فاکتور رسمی معتبر و تضمین شفافیت کامل در وزن و عیار ۷۵۰ تقدیم می‌شود."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "سالن و مشاوره مستقیم",
+    "title": "حضور و گفت‌وگوی اختصاصی",
+    "description": "برای استعلام جزئیات آثار یا حضور در سالن گالری طلای ستایش، می‌توانید مستقیماً از طریق کانال‌های ارتباطی زیر با مشاور ما در تماس باشید.",
+    "address": "تهران، خیابان فرشته، پلاک ۲۸، طبقه دوم",
+    "workingHours": "همه‌روزه از ۱۱ تا ۲۱ با هماهنگی قبلی",
+    "phone": "۰۲۱ — ۲۲۰۰ ۰۰۰۰",
+    "phoneHref": "tel:+982122000000",
+    "whatsappNumber": "989120000000",
+    "mapUrl": "https://maps.google.com/?q=35.7889,51.4254",
+    "locationLabel": "سالن مرکزی • تهران، فرشته",
+    "locationCoords": "35.7889° N — 51.4254° E",
+    "socials": {
+      "instagram": {
+        "label": "اینستاگرام",
+        "handle": "@setayesh.maison",
+        "url": "https://instagram.com/setayesh.maison"
+      },
+      "rubika": {
+        "label": "روبیکا",
+        "handle": "@setayesh_maison",
+        "url": "https://rubika.ir/setayesh_maison"
+      }
+    }
+  },
+  "footer": {
+    "copyright": "© ۱۴۰۵ گالری طلای ستایش — تمامی حقوق محفوظ است.",
+    "creditPrefix": "طراحی و توسعه توسط",
+    "creditBrand": "راشاتک",
+    "creditUrl": "#"
+  }
+}

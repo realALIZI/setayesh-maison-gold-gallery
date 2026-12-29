@@ -17,6 +17,7 @@
     rel="stylesheet"
   />
 
+  <link rel="stylesheet" href="src/styles/tokens.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="is-preloading">
@@ -32,22 +33,9 @@
   </div>
 
   <!-- ========================================================================
-       Microscopic Analog Film Grain Overlay (Tactile Obsidian Surface)
+       Microscopic Analog Film Grain Overlay (Zero-CPU Static CSS Data-URI)
        ======================================================================== -->
-  <div class="film-grain" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-      <filter id="obsidianNoise">
-        <feTurbulence
-          type="fractalNoise"
-          baseFrequency="0.82"
-          numOctaves="3"
-          stitchTiles="stitch"
-        />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-      <rect width="100%" height="100%" filter="url(#obsidianNoise)" />
-    </svg>
-  </div>
+  <div class="film-grain" aria-hidden="true"></div>
 
   <!-- ========================================================================
        Custom Magnetic Atelier Cursor (Desktop Fine-Pointer Only)
@@ -185,6 +173,8 @@
           alt="دستبند و انگشتر طلای ۱۸ عیار منتخب روی سنگ آبسیدین"
           class="hero__img"
           id="heroImg"
+          fetchpriority="high"
+          decoding="sync"
         />
       </div>
       <div class="hero__vignette" aria-hidden="true"></div>
@@ -276,6 +266,7 @@
                 alt="چیدمان منتخب آثار طلای ۱۸ عیار روی سنگ آبسیدین و مخمل مشکی"
                 class="curation__img media-curtain-img"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div class="curation__caption">

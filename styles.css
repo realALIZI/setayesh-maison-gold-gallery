@@ -1,48 +1,31 @@
 /* ==========================================================================
    SETAYESH MAISON — Awwwards SOTD Digital Maison & Curated Gold Gallery
-   Design System: "Obsidian Vault & Brushed Champagne" (Quiet Luxury v2)
+   Consumes single-source-of-truth variables from src/styles/tokens.css
    ========================================================================== */
 
 :root {
-  /* Color Tokens — Obsidian Vault (WCAG Compliant) */
-  --bg-canvas: #08080a;
-  --bg-surface: #111114;
-  --bg-surface-hover: #17171c;
-  --bg-frosted: rgba(8, 8, 10, 0.84);
+  /* Semantic aliases pointing to src/styles/tokens.css */
+  --bg-canvas: var(--color-bg-canvas);
+  --bg-surface: var(--color-bg-surface);
+  --bg-surface-hover: var(--color-bg-surface-hover);
+  --bg-frosted: var(--color-bg-frosted);
 
-  --text-primary: #f5f2eb;
-  --text-secondary: #9a958c;
-  --text-muted: #635f58;
-  --text-dim-word: #363430;
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --text-dim-word: var(--color-text-dim-word);
 
-  --accent-gold: #c9a96e;
-  --accent-gold-deep: #9e7f47;
-  --accent-gold-soft: rgba(201, 169, 110, 0.12);
+  --accent-gold: var(--color-accent-gold);
+  --accent-gold-deep: var(--color-accent-gold-deep);
+  --accent-gold-soft: var(--color-accent-gold-soft);
 
-  --border-hairline: rgba(201, 169, 110, 0.16);
-  --border-hairline-strong: rgba(201, 169, 110, 0.38);
-  --border-subtle: rgba(245, 242, 235, 0.08);
+  --border-hairline: var(--color-border-hairline);
+  --border-hairline-strong: var(--color-border-hairline-strong);
+  --border-subtle: var(--color-border-subtle);
 
-  /* Typography */
-  --font-fa: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
-  --font-latin: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-
-  /* Architectural Geometry */
-  --radius-sharp: 0px;
-  --radius-micro: 2px;
-
-  /* Layout & Spacing */
-  --container-max: 1380px;
-  --gutter: clamp(1.25rem, 3.5vw, 3rem);
-  --section-pad-y: clamp(5.5rem, 10vw, 9.5rem);
-  --header-height: 84px;
-
-  /* Weighted Luxury Motion */
-  --ease-maison: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
-  --dur-fast: 420ms;
-  --dur-med: 750ms;
-  --dur-slow: 980ms;
+  --font-latin: var(--font-editorial);
+  --ease-maison: var(--ease-luxury);
+  --dur-slow: var(--dur-reveal);
 }
 
 /* ==========================================================================
@@ -66,7 +49,8 @@ html {
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
+  width: 100%;
 }
 
 body {
@@ -74,8 +58,16 @@ body {
   color: var(--text-primary);
   font-family: var(--font-fa);
   font-weight: 300;
-  overflow-x: hidden;
+  overflow-x: clip;
+  width: 100%;
   min-height: 100vh;
+}
+
+main,
+section,
+header,
+footer {
+  max-width: 100%;
 }
 
 body.drawer-open,
@@ -197,22 +189,18 @@ button {
 }
 
 /* ==========================================================================
-   Microscopic Analog Film Grain Overlay
+   Microscopic Analog Film Grain Overlay (Zero-CPU Static CSS Data-URI)
    ========================================================================== */
 
 .film-grain {
   position: fixed;
   inset: 0;
-  z-index: 500;
+  z-index: var(--z-grain);
   pointer-events: none;
   opacity: 0.032;
   mix-blend-mode: overlay;
-}
-
-.film-grain svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
 }
 
 /* ==========================================================================
@@ -223,7 +211,7 @@ button {
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 800;
+  z-index: var(--z-cursor);
   pointer-events: none;
 }
 
@@ -241,10 +229,10 @@ button {
   height: 8px;
   border-radius: 50%;
   background-color: var(--text-primary);
-  transform: translate(-50%, -50%);
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
   opacity: 0;
-  transition: opacity 300ms ease, transform 200ms var(--ease-maison);
-  will-change: left, top;
+  transition: opacity 300ms ease;
+  will-change: transform;
 }
 
 .atelier-cursor__ring {
@@ -259,7 +247,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: translate(-50%, -50%);
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
   opacity: 0;
   transition:
     opacity 300ms ease,
@@ -268,7 +256,7 @@ button {
     background-color 360ms var(--ease-maison),
     border-color 360ms var(--ease-maison),
     backdrop-filter 360ms var(--ease-maison);
-  will-change: left, top, width, height;
+  will-change: transform, width, height;
 }
 
 .atelier-cursor__label {
@@ -1367,7 +1355,7 @@ body.cursor-view .atelier-cursor__label {
   color: var(--accent-gold);
 }
 
-/* Floating Magnetic Image Preview (Desktop) */
+/* Floating Magnetic Image Preview (Desktop — GPU Transform Only) */
 .floating-preview {
   display: none;
   position: fixed;
@@ -1375,14 +1363,15 @@ body.cursor-view .atelier-cursor__label {
   left: 0;
   width: 260px;
   height: 340px;
-  z-index: 160;
+  z-index: var(--z-preview);
   pointer-events: none;
-  transform: translate(-50%, -50%) scale(0.88);
+  transform: translate3d(-400px, -400px, 0) translate(-50%, -50%) scale(0.88);
   opacity: 0;
   border: 1px solid var(--border-hairline-strong);
   background-color: var(--bg-surface);
   overflow: hidden;
-  transition: opacity 320ms var(--ease-maison), transform 380ms var(--ease-maison);
+  transition: opacity 320ms var(--ease-maison);
+  will-change: transform, opacity;
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.8);
 }
 
@@ -1394,7 +1383,6 @@ body.cursor-view .atelier-cursor__label {
 
 .floating-preview.is-visible {
   opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
 }
 
 .floating-preview__inner {
@@ -1789,6 +1777,8 @@ body.cursor-view .atelier-cursor__label {
   grid-template-columns: repeat(12, 1fr);
   gap: clamp(2.5rem, 5vw, 4.5rem);
   align-items: start;
+  width: 100%;
+  min-width: 0;
 }
 
 .contact__info {
@@ -1796,12 +1786,15 @@ body.cursor-view .atelier-cursor__label {
   display: flex;
   flex-direction: column;
   gap: 2.5rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .contact__channels {
   display: flex;
   flex-direction: column;
   border-top: 1px solid var(--border-subtle);
+  min-width: 0;
 }
 
 .channel-row {
@@ -1811,6 +1804,7 @@ body.cursor-view .atelier-cursor__label {
   padding-block: 1.35rem;
   border-bottom: 1px solid var(--border-subtle);
   align-items: baseline;
+  min-width: 0;
 }
 
 .channel-row__label {
@@ -1822,6 +1816,8 @@ body.cursor-view .atelier-cursor__label {
   font-size: 0.96rem;
   color: var(--text-primary);
   font-weight: 300;
+  min-width: 0;
+  overflow-wrap: break-word;
   transition: color var(--dur-fast) var(--ease-maison);
 }
 
@@ -1840,10 +1836,14 @@ a.channel-row__value:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .contact__direct-cta .btn {
   flex: 1 1 210px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .contact__showcase {
@@ -1851,6 +1851,8 @@ a.channel-row__value:hover {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .location-card {
@@ -1858,11 +1860,14 @@ a.channel-row__value:hover {
   border: 1px solid var(--border-hairline);
   background-color: var(--bg-surface);
   min-height: 224px;
-  padding: 2rem;
+  padding: clamp(1.35rem, 3vw, 2rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .location-card__grid-bg {
@@ -1918,15 +1923,21 @@ a.channel-row__value:hover {
 .location-card__coords {
   font-family: var(--font-latin);
   font-size: 0.76rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   color: var(--text-muted);
   direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  text-align: right;
+  max-width: 100%;
 }
 
 .social-bar {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .social-bar__label {
@@ -1939,6 +1950,8 @@ a.channel-row__value:hover {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .social-tile {
@@ -1946,10 +1959,12 @@ a.channel-row__value:hover {
   align-items: center;
   gap: 1rem;
   padding: 1.15rem 1.35rem;
-  background-color: rgba(17, 17, 20, 0.7);
-  border: 1px solid rgba(201, 169, 110, 0.22);
+  background-color: var(--color-bg-glass-tile);
+  border: 1px solid var(--color-border-hairline-tile);
   border-radius: var(--radius-sharp);
   color: var(--text-primary);
+  min-width: 0;
+  max-width: 100%;
   transition:
     border-color 400ms var(--ease-maison),
     background-color 400ms var(--ease-maison),
@@ -2191,9 +2206,13 @@ a.channel-row__value:hover {
     border-bottom: none;
   }
 
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+
   .contact__info,
   .contact__showcase {
-    grid-column: span 12;
+    grid-column: span 1;
   }
 }
 
@@ -2241,14 +2260,36 @@ a.channel-row__value:hover {
 }
 
 @media (max-width: 640px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+    padding: 0.88rem 1.25rem;
+  }
+
+  .contact__direct-cta {
+    flex-direction: column;
+  }
+
+  .contact__direct-cta .btn {
+    flex: none;
+    width: 100%;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
   .piece-card,
   .piece-card--span7,
   .piece-card--span5 {
-    grid-column: span 12;
+    grid-column: span 1;
+    min-width: 0;
   }
 
   .index-row {
-    grid-template-columns: 2.2rem 1fr auto;
+    grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    padding-inline: 0.25rem;
   }
 
   .index-row__cat {
@@ -2257,11 +2298,15 @@ a.channel-row__value:hover {
 
   .drawer__header,
   .drawer__body {
-    padding-inline: 1.35rem;
+    padding-inline: 1.25rem;
   }
 
   .social-tiles {
     grid-template-columns: 1fr;
+  }
+
+  .social-tile {
+    padding: 1rem 1.1rem;
   }
 
   .channel-row {
@@ -2271,11 +2316,26 @@ a.channel-row__value:hover {
 
   .hero__actions {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 1.25rem;
   }
 
   .hero__actions .btn {
     width: 100%;
+  }
+
+  .collections__header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+
+  .view-toggle {
+    width: 100%;
+  }
+
+  .view-toggle__btn {
+    flex: 1;
+    text-align: center;
   }
 }
