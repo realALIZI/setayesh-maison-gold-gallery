@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>پنل مدیریت | گالری طلای ستایش — SETAYESH MAISON</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Vazirmatn:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/src/styles/tokens.css" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <!-- Toast Notification Container (Top-Left RTL) -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       Module 1: Login Gate (Shown when unauthenticated)
+       ======================================================================== -->
+  <section class="login-gate" id="loginGate" aria-label="ورود به پنل مدیریت">
+    <div class="login-card">
+      <div class="login-card__brand">
+        <span class="brand-fa">گالری طلای ستایش</span>
+        <span class="brand-en">SETAYESH MAISON</span>
+        <span class="gold-badge">پنل مدیریت خصوصی</span>
+      </div>
+
+      <form class="login-form" id="loginForm" autocomplete="on" novalidate>
+        <div class="field">
+          <label class="field__label" for="loginUser">نام کاربری</label>
+          <input
+            type="text"
+            id="loginUser"
+            name="username"
+            class="field__input"
+            placeholder="admin"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="loginPass">رمز عبور</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="loginPass"
+              name="password"
+              class="field__input"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              id="passwordToggle"
+              aria-label="نمایش یا مخفی کردن رمز عبور"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="login-error" id="loginError" role="alert"></p>
+
+        <button type="submit" class="btn btn-gold-solid btn-full" id="loginSubmit">
+          ورود به پنل مدیریت
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       Authenticated Workspace Shell
+       ======================================================================== -->
+  <div class="admin-shell is-hidden" id="adminShell">
+    <!-- Desktop Fixed Right Sidebar (240px) -->
+    <aside class="admin-sidebar" aria-label="منوی مدیریت">
+      <div class="sidebar__brand">
+        <span class="brand-fa">گالری طلای ستایش</span>
+        <span class="gold-badge">پنل مدیریت</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <button type="button" class="nav-item is-active" data-section="pieces">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+          <span>آثار گالری</span>
+        </button>
+        <button type="button" class="nav-item" data-section="copy">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          <span>متن و هویت</span>
+        </button>
+        <button type="button" class="nav-item" data-section="contact">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>تماس و شبکه‌ها</span>
+        </button>
+        <button type="button" class="nav-item" data-section="settings">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>تنظیمات و پشتیبان</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a href="/" target="_blank" rel="noopener noreferrer" class="sidebar-link">
+          <span>مشاهده سایت</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button type="button" class="sidebar-link sidebar-link--danger" id="desktopLogoutBtn">
+          <span>خروج از پنل</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="admin-main">
+      <!-- Desktop Sticky Top Action Bar -->
+      <header class="topbar-desktop">
+        <div class="topbar__title-group">
+          <h1 class="topbar__title" id="sectionTitle">آثار گالری</h1>
+          <span class="dirty-indicator is-hidden" id="dirtyDot">
+            <span class="dirty-indicator__dot"></span>
+            <span>تغییرات ذخیره نشده</span>
+          </span>
+        </div>
+        <button type="button" class="btn btn-gold-solid" id="publishBtn">
+          ذخیره و انتشار تغییرات
+        </button>
+      </header>
+
+      <!-- Mobile Compact Sticky Top Header (56px) -->
+      <header class="topbar-mobile">
+        <span class="topbar-mobile__brand">ستایش • مدیریت</span>
+        <div class="topbar-mobile__actions">
+          <a href="/" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="مشاهده سایت" title="مشاهده سایت">
+            ↗
+          </a>
+          <button type="button" class="btn btn-save-mobile" id="publishBtnMobile">ذخیره</button>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="admin-content">
+        <!-- Module 2: Pieces & Categories Manager -->
+        <section class="panel" id="panel-pieces">
+          <div class="pieces-toolbar">
+            <input
+              type="search"
+              id="pieceSearch"
+              class="field__input search-input"
+              placeholder="جستجو بر اساس نام اثر یا کد REF..."
+            />
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-ghost-gold" id="openCategoriesBtn">
+                مدیریت دسته‌بندی‌ها
+              </button>
+              <button type="button" class="btn btn-gold-solid" id="addPieceBtn">
+                + افزودن اثر جدید
+              </button>
+            </div>
+          </div>
+
+          <div class="category-pills" id="adminCategoryPills"></div>
+          <div class="pieces-grid" id="adminPiecesGrid"></div>
+        </section>
+
+        <!-- Module 3: Brand Identity & Page Copy -->
+        <section class="panel is-hidden" id="panel-copy">
+          <div class="accordions" id="copyAccordions"></div>
+        </section>
+
+        <!-- Module 4: Contact & Social Channels -->
+        <section class="panel is-hidden" id="panel-contact">
+          <div class="form-card" id="contactFormWrap"></div>
+        </section>
+
+        <!-- Module 5: Settings & Safety Backup -->
+        <section class="panel is-hidden" id="panel-settings">
+          <div class="settings-grid">
+            <div class="form-card">
+              <h2 class="card-title">پشتیبان‌گیری از محتوا</h2>
+              <p class="card-desc">
+                یک نسخه کامل از فایل <code>site-content.json</code> شامل تمام آثار، دسته‌بندی‌ها و متون سایت دانلود کنید.
+              </p>
+              <button type="button" class="btn btn-gold-solid" id="exportJsonBtn">
+                دانلود فایل پشتیبان (JSON)
+              </button>
+            </div>
+
+            <div class="form-card">
+              <h2 class="card-title">بازیابی از فایل پشتیبان</h2>
+              <p class="card-desc">
+                فایل JSON پشتیبان را انتخاب کنید. ساختار پیش از اعمال بررسی و اعتبارسنجی می‌شود.
+              </p>
+              <label class="btn btn-ghost-gold file-btn">
+                <span>انتخاب فایل پشتیبان</span>
+                <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+              </label>
+            </div>
+
+            <div class="form-card">
+              <h2 class="card-title">خروج امن از حساب مدیریت</h2>
+              <p class="card-desc">
+                کوکی نشست امضاشده بلافاصله پاک می‌شود. پیش از خروج از ذخیره تغییرات اطمینان حاصل کنید.
+              </p>
+              <button type="button" class="btn btn-danger-outline" id="settingsLogoutBtn">
+                خروج امن از حساب مدیریت
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Fixed Bottom Navigation Bar (68px) -->
+    <nav class="bottom-nav" aria-label="ناوبری موبایل پنل مدیریت">
+      <button type="button" class="bottom-nav__item is-active" data-section="pieces">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" />
+          <path d="M2 17l10 5 10-5" />
+          <path d="M2 12l10 5 10-5" />
+        </svg>
+        <span>آثار</span>
+      </button>
+      <button type="button" class="bottom-nav__item" data-section="copy">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+        </svg>
+        <span>محتوا</span>
+      </button>
+      <button type="button" class="bottom-nav__item" data-section="contact">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>تماس</span>
+      </button>
+      <button type="button" class="bottom-nav__item" data-section="settings">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+        </svg>
+        <span>تنظیمات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Slide-Over Backdrop -->
+  <div class="drawer-backdrop" id="adminBackdrop"></div>
+
+  <!-- Add / Edit Piece Drawer -->
+  <aside class="admin-drawer" id="pieceDrawer" aria-hidden="true">
+    <div class="drawer__head">
+      <h2 id="pieceDrawerTitle">افزودن اثر جدید</h2>
+      <button type="button" class="btn-icon" id="closePieceDrawer" aria-label="بستن">✕</button>
+    </div>
+    <form class="drawer__body" id="pieceForm" novalidate>
+      <div class="uploader-box">
+        <div class="uploader-tabs">
+          <button type="button" class="uploader-tab is-active" data-upload-tab="device">آپلود از دستگاه</button>
+          <button type="button" class="uploader-tab" data-upload-tab="url">لینک مستقیم</button>
+        </div>
+
+        <div id="uploadTabDevice">
+          <label class="dropzone" for="pieceImageInput">
+            <img id="piecePreviewImg" class="dropzone__preview is-hidden" alt="پیش‌نمایش اثر" />
+            <div class="dropzone__placeholder" id="piecePreviewPlaceholder">
+              <span>برای انتخاب یا کشیدن تصویر کلیک کنید</span>
+              <small>تبدیل خودکار به WebP و بهینه‌سازی حجم در مرورگر</small>
+            </div>
+            <input type="file" id="pieceImageInput" accept="image/jpeg,image/png,image/webp" hidden />
+          </label>
+          <div class="optimize-status is-hidden" id="pieceOptimizeStatus">
+            <span id="pieceOptimizeText"></span>
+            <div class="progress-line"><span id="pieceOptimizeBar"></span></div>
+          </div>
+        </div>
+
+        <div id="uploadTabUrl" class="is-hidden">
+          <input
+            type="text"
+            id="pieceImageUrlInput"
+            class="field__input"
+            placeholder="assets/... یا https://..."
+          />
+        </div>
+      </div>
+
+      <div class="field-grid-2">
+        <div class="field">
+          <label class="field__label" for="pieceName">نام اثر</label>
+          <input type="text" id="pieceName" class="field__input" required />
+        </div>
+        <div class="field">
+          <label class="field__label" for="pieceRef">کد اثر (REF)</label>
+          <input type="text" id="pieceRef" class="field__input ltr-input" placeholder="REF. 030" required />
+        </div>
+      </div>
+
+      <div class="field-grid-2">
+        <div class="field">
+          <label class="field__label" for="pieceCategory">دسته‌بندی</label>
+          <select id="pieceCategory" class="field__input"></select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="pieceKarat">عیار</label>
+          <input type="text" id="pieceKarat" class="field__input ltr-input" value="18K / 750" />
+        </div>
+      </div>
+
+      <div class="field-grid-2">
+        <div class="field">
+          <label class="field__label" for="pieceWeight">وزن تقریبی</label>
+          <input type="text" id="pieceWeight" class="field__input" placeholder="حدود ۵.۲ گرم" />
+        </div>
+        <div class="field">
+          <label class="field__label" for="pieceStone">سنگ / جزئیات</label>
+          <input type="text" id="pieceStone" class="field__input" placeholder="تمام طلا" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="pieceDesc">توضیحات کوتاه اثر</label>
+        <textarea id="pieceDesc" class="field__input field__textarea" rows="3"></textarea>
+      </div>
+
+      <div class="toggle-row">
+        <label class="switch-label">
+          <input type="checkbox" id="pieceVisible" checked />
+          <span class="switch-track"></span>
+          <span>نمایش در ویترین</span>
+        </label>
+        <label class="switch-label">
+          <input type="checkbox" id="pieceFeatured" />
+          <span class="switch-track"></span>
+          <span>اثر ویژه</span>
+        </label>
+      </div>
+
+      <div class="drawer__foot">
+        <button type="submit" class="btn btn-gold-solid btn-full">ثبت در لیست آثار</button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Category Manager Drawer -->
+  <aside class="admin-drawer" id="categoryDrawer" aria-hidden="true">
+    <div class="drawer__head">
+      <h2>مدیریت دسته‌بندی‌ها</h2>
+      <button type="button" class="btn-icon" id="closeCategoryDrawer" aria-label="بستن">✕</button>
+    </div>
+    <div class="drawer__body">
+      <div class="cat-add-row">
+        <input type="text" id="newCatLabel" class="field__input" placeholder="نام دسته‌بندی جدید..." />
+        <button type="button" class="btn btn-gold-solid" id="addCatBtn">افزودن</button>
+      </div>
+      <div class="cat-list" id="adminCategoryList"></div>
+    </div>
+  </aside>
+
+  <!-- Calm Inline Confirm Modal (No window.confirm) -->
+  <div class="confirm-modal is-hidden" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="confirm-card">
+      <h3 id="confirmTitle">تأیید حذف</h3>
+      <p id="confirmMessage"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-ghost-gold" id="confirmCancel">انصراف</button>
+        <button type="button" class="btn btn-danger-solid" id="confirmOk">بله، حذف شود</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

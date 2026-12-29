@@ -387,7 +387,7 @@ function updateCounter(count) {
 
 function createGalleryCard(piece, index, total) {
   const article = document.createElement("article");
-  // Alternating 7/5 and 5/7 editorial pairs on full view
+  // Editorial span: featured pieces receive prominent 7-col slot when available
   let spanClass = "piece-card--span6";
   let offsetClass = "";
   let parallaxDir = 0;
@@ -396,7 +396,11 @@ function createGalleryCard(piece, index, total) {
     const row = Math.floor(index / 2);
     const isFirstInRow = index % 2 === 0;
     const isEvenRow = row % 2 === 0;
-    if (isEvenRow) {
+    if (piece.featured) {
+      spanClass = "piece-card--span7";
+      offsetClass = "";
+      parallaxDir = -1;
+    } else if (isEvenRow) {
       spanClass = isFirstInRow ? "piece-card--span7" : "piece-card--span5";
       offsetClass = isFirstInRow ? "" : "piece-card--offset";
       parallaxDir = isFirstInRow ? -1 : 1;
@@ -854,6 +858,7 @@ async function loadExternalSiteContent() {
           stone: item.stone || "طلای ۱۸ عیار منتخب",
           note: item.description,
           image: item.imageUrl,
+          featured: Boolean(item.featured),
         }));
       renderCollections();
     }
