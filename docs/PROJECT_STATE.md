@@ -115,6 +115,34 @@
   - جایگزینی `assets/set-obsidian.jpg` (جعبه مروارید روشن) و `assets/ring-sepehr.jpg` با عکاسی استودیویی تاریک اختصاصی طلای ۱۸ عیار و اونیکس مشکی.
 - **ممیزی نهایی:** `AUDIT CLEAN: zero leftovers` و `JS SYNTAX OK`، بازتولید کامل اسکرین‌شات‌های `@2x` و ۴ شات پرسپکتیو `1920×1200`.
 
+### فاز ۷ — رفع کامل رسپانسیو موبایل، توکنایز و جداسازی محتوا برای Edge آروان (v2.1.0 — Completed ✅)
+- **رفع ریشه‌ای باگ overflow موبایل:**
+  - علت: باقی‌ماندن `grid-template-columns: repeat(12, 1fr)` روی `.contact__grid` در عرض `<= 1080px` باعث می‌شد `11 × gap (40px) = 440px` حداقل عرض بخش تماس از `390px` بیشتر شود (`bodyScrollW: 458px`).
+  - اصلاح: تک‌ستونه‌کردن `.contact__grid` (`<= 1080px`) و `.gallery-grid` (`<= 640px`)، افزودن `min-width: 0`، `overflow-x: clip` و اصلاح مختصات کارت نقشه.
+  - تأیید زنده (Edge headless @390px): `scrollW: 390 | innerW: 390 | bodyScrollW: 390` (صفر overflow).
+- **توکنایز متمرکز دیزاین سیستم:** ساخت [src/styles/tokens.css](../src/styles/tokens.css) (رنگ‌ها، تایپوگرافی سیال، تایمینگ انیمیشن و لایه‌های `z-index`).
+- **جداسازی ۱۰۰٪ محتوا:** ساخت [public/data/site-content.json](../public/data/site-content.json) و تایپ‌های TypeScript در [src/types/content.ts](../src/types/content.ts) با هیدریشن بدون فلیکر در `app.js`.
+- **بهینه‌سازی GPU و Edge:**
+  - انتقال حرکت مکان‌نما و پیش‌نمایش شناور به `transform: translate3d(...)`.
+  - تبدیل Film Grain به CSS `data-URI` استاتیک (صفر مصرف CPU).
+  - افزودن `fetchpriority="high" decoding="sync"` روی تصویر هیرو و `loading="lazy" decoding="async"` روی تصاویر گالری.
+  - افزودن [public/_headers](../public/_headers) و [docs/README-EDGE.md](README-EDGE.md).
+- **حجم باندل نهایی (Gzip):** مجموع کل JS + CSS فقط **`18.23 KB`**.
+
+### فاز ۸ — پنل ادمین سبک و بدون دیتابیس (v3.0.0 — Completed ✅)
+- **جداسازی کامل از ویترین عمومی:** مسیر مستقل `/admin` با `<meta name="robots" content="noindex, nofollow" />`، بدون هیچ لینک عمومی و **۰ کیلوبایت** بار اضافه روی سایت اصلی.
+- **لایه Edge (خالص Web Standard APIs، بدون `@aws-sdk` و بدون DB):**
+  - [edge/auth.ts](../edge/auth.ts): احراز هویت تک‌کاربره با مقایسه Constant-Time و کوکی امضاشده HMAC-SHA256 (`HttpOnly; Secure; SameSite=Strict`، اعتبار ۲۴ ساعته).
+  - [edge/s3-sigv4.ts](../edge/s3-sigv4.ts): امضاگر سبک AWS Signature V4 با `crypto.subtle` برای ArvanCloud Object Storage.
+  - [edge/worker.ts](../edge/worker.ts): روت‌های `/api/admin/login`، `/logout`، `/session`، `/content` (`GET`/`PUT`) و `/upload-url` (`POST`).
+- **بهینه‌ساز تصویر در مرورگر:** [src/admin/utils/imageOptimizer.js](../src/admin/utils/imageOptimizer.js) (تغییر اندازه تا `1600px`، تبدیل خودکار به WebP `0.82`، کاهش به `0.72` در صورت عبور از 450KB).
+- **رابط کاربری لوکس موبایل‌محور `/admin`:**
+  - دسکتاپ: سایدبار ثابت راست (`240px`) + نوار اقدام بالایی با نشانگر تغییرات ذخیره‌نشده.
+  - موبایل: هدر فشرده `56px` + نوار ناوبری پایین ثابت `68px` (`آثار` | `محتوا` | `تماس` | `تنظیمات`).
+  - ماژول‌ها: گیت ورود، مدیریت آثار و دسته‌بندی‌ها (مخفی/نمایش، اثر ویژه ◆، ترتیب بالا/پایین، ویرایش، حذف با مودال داخلی)، آکاردئون متن و هویت، تماس و شبکه‌های اجتماعی و پشتیبان‌گیری/بازیابی JSON.
+- **آداپتور محلی و مستندات استقرار:** [dev-server.mjs](../dev-server.mjs) و [README-ADMIN-EDGE.md](../README-ADMIN-EDGE.md).
+- **امنیت:** رمز عبور تولید صرفاً به‌صورت هش `ADMIN_PASSWORD_SHA256` در متغیرهای محیطی آروان‌کلود نگهداری می‌شود.
+
 ---
 
 ## موجودی فایل‌ها (File Inventory)

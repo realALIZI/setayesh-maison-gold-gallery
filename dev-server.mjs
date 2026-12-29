@@ -20,7 +20,7 @@ fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 const ADMIN_USER = process.env.ADMIN_USERNAME || "admin";
 const ADMIN_PASS_HASH =
   process.env.ADMIN_PASSWORD_SHA256 ||
-  crypto.createHash("sha256").update(process.env.ADMIN_PASSWORD || "setayesh").digest("hex");
+  crypto.createHash("sha256").update(process.env.ADMIN_PASSWORD || "13851385").digest("hex");
 const SESSION_SECRET = process.env.ADMIN_SESSION_SECRET || "local-dev-secret-change-in-production-32chars";
 const COOKIE_NAME = "setayesh_admin_session";
 
@@ -197,5 +197,5 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, "127.0.0.1", () => {
   console.log(`Setayesh Maison local dev server: http://127.0.0.1:${PORT}/`);
-  console.log(`Admin Panel (dev login: ${ADMIN_USER} / setayesh): http://127.0.0.1:${PORT}/admin`);
+  console.log(`Admin Panel (dev login: ${ADMIN_USER} / 13851385): http://127.0.0.1:${PORT}/admin`);
 });

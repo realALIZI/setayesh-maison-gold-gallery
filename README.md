@@ -53,19 +53,32 @@
 
 ```text
 goldGallery/
-├── index.html                        # ساختار کامل ۷ بخشی RTL صفحه ویترین
-├── styles.css                        # سیستم طراحی، توکن‌ها، گرید ۱۲ ستونه، انیمیشن‌ها و ریسپانسیو
-├── app.js                            # تنظیمات برند (BRAND_CONFIG)، دیتای آثار، فیلتر، کشو و واتساپ
-├── assets/                           # تصاویر استودیویی و تاریک آثار طلا (10 فایل JPG)
-├── presentation/
-│   ├── capture.mjs                   # اسکریپت کپچر Retina @2x تمام سکشن‌ها با CDP
-│   ├── render-shots.mjs              # اسکریپت رندر ۴ شات پرسپکتیو 3D (1920x1200)
-│   ├── raw/                          # اسکرین‌شات‌های خام ثبت‌شده از نسخه زنده
-│   └── shots/                        # ۴ تصویر نهایی آماده ارائه به کارفرما
+├── index.html                        # ویترین عمومی RTL (۰ کیلوبایت کد ادمین)
+├── styles.css                        # استایل‌ها و ریسپانسیو متصل به tokens.css
+├── app.js                            # هیدریشن JSON، فیلتر دوحالته، کشو و واتساپ
+├── dev-server.mjs                    # سرور محلی بدون وابستگی (ویترین + /admin + API)
+├── src/
+│   ├── styles/tokens.css             # منبع واحد دیزاین سیستم (رنگ، فونت، حرکت، z-index)
+│   ├── types/content.ts              # اینترفیس‌های TypeScript برای site-content.json
+│   └── admin/utils/imageOptimizer.js # بهینه‌ساز WebP سمت مرورگر (createImageBitmap)
+├── public/
+│   ├── _headers                      # هدرهای Cache-Control آماده آروان‌کلود Edge
+│   └── data/site-content.json        # منبع واحد محتوای قابل ویرایش سایت
+├── admin/                            # پنل مدیریت خصوصی موبایل‌محور (/admin)
+│   ├── index.html
+│   ├── admin.css
+│   └── admin.js
+├── edge/                             # هندلرهای خالص Web Standard برای ArvanCloud Edge
+│   ├── auth.ts                       # احراز هویت تک‌کاربره HMAC-SHA256
+│   ├── s3-sigv4.ts                   # امضاگر WebCrypto AWS SigV4 برای S3 آروان
+│   └── worker.ts                     # API کامل /api/admin/*
+├── assets/                           # تصاویر استودیویی تاریک آثار طلا
+├── presentation/                     # اسکریپت‌های CDP و شات‌های پرسپکتیو 1920x1200
 ├── docs/
-│   ├── PROJECT_STATE.md              # سامری استیت کامل + فازبندی ریز به ریز پروژه
-│   └── SCRIPTS.md                    # مستندات فنی تمام اسکریپت‌ها و نحوه اجرا
-├── .gitignore
+│   ├── PROJECT_STATE.md              # سامری استیت کامل + فازهای ۰ تا ۸
+│   ├── SCRIPTS.md                    # مستندات فنی اسکریپت‌ها
+│   └── README-EDGE.md                # راهنمای کش و استقرار Edge
+├── README-ADMIN-EDGE.md              # راهنمای متغیرهای محیطی و CORS باکت آروان
 └── README.md
 ```
 
